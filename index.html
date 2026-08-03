@@ -308,6 +308,7 @@ table.merged-sign th{border:1px solid #333;background:#EDEDED;padding:6px;font-w
 table.merged-sign td{border:1px solid #333;height:40px;text-align:center;vertical-align:middle;}
 table.merged-sign td.sign-label{width:40px;background:#EDEDED;font-weight:700;}
 table.merged-sign.merged-sign-wide td{height:64px;}
+.sign-caption{font-size:9px;color:#777;line-height:1.5;margin-top:3px;}
 
 table.rev-table{width:100%;border-collapse:collapse;font-size:11px;}
 table.rev-table th{border:1px solid #333;background:#EDEDED;padding:5px;font-weight:700;}
@@ -982,6 +983,7 @@ function signPageInner(type, stats) {
       <tr><td class="sign-label" rowspan="2">會簽</td><th>製造一課</th><th>製造二課</th><th>設備課</th></tr>
       <tr><td></td><td></td><td></td></tr>
     </table>
+    <div class="sign-caption">註：簽核為文件內容審閱核准之紀錄；會簽為本次版更後通知製造一課、製造二課及設備課，供各單位知悉並依最新版本執行之紀錄。</div>
   `;
 }
 
@@ -1166,6 +1168,7 @@ function blankCoverInner() {
       <tr><td class="sign-label" rowspan="2">會簽</td><th>製造一課</th><th>製造二課</th><th>設備課</th></tr>
       <tr><td></td><td></td><td></td></tr>
     </table>
+    <div class="sign-caption">註：簽核為文件內容審閱核准之紀錄；會簽為本次版更後通知製造一課、製造二課及設備課，供各單位知悉並依最新版本執行之紀錄。</div>
   `;
 }
 
