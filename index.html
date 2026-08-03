@@ -275,6 +275,7 @@ table.data tbody tr:last-child td{border-bottom:none;}
 table.info-table{width:100%;border-collapse:collapse;font-size:11.5px;}
 table.info-table th{text-align:left;background:#F4F4F1;border:1px solid #ccc;padding:5px 9px;font-weight:600;width:42%;color:#444;}
 table.info-table td{border:1px solid #ccc;padding:5px 9px;font-family:var(--font-mono);}
+table.info-table td.info-highlight{font-size:14px;font-weight:800;letter-spacing:.02em;}
 
 .cover-desc{font-size:11px;color:#444;line-height:1.8;border-left:3px solid #F2B705;padding:4px 12px;margin-bottom:18px;background:#FBFAF5;}
 
@@ -289,6 +290,10 @@ table.toc-table td{border-bottom:1px dotted #999;padding:3px 6px;height:18px;}
 table.toc-table tbody tr:hover{background:#FAFAF0;}
 
 .doc-note{border:1px solid #333;padding:10px 12px;font-size:10.5px;line-height:1.8;background:#FBFBF8;}
+.doc-note-compact{padding:6px 10px;line-height:1.5;font-size:10px;}
+.doc-note-compact b{display:block;margin-top:4px;}
+.doc-note-compact b:first-child{margin-top:0;}
+.doc-note-compact span.doc-note-en{display:block;margin-bottom:2px;}
 .doc-note b{font-weight:800;}
 .doc-note-en{color:#555;font-style:italic;}
 .blank-form-footer{margin-top:14px;font-size:9.5px;color:#666;font-family:var(--font-mono);text-align:left;}
@@ -296,6 +301,13 @@ table.toc-table tbody tr:hover{background:#FAFAF0;}
 table.sign-table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:12px;}
 table.sign-table th{border:1px solid #333;background:#EDEDED;padding:6px;font-weight:700;}
 table.sign-table td{border:1px solid #333;height:56px;}
+
+table.merged-sign{width:100%;border-collapse:collapse;font-size:12px;margin:0;table-layout:fixed;}
+table.merged-sign + table.merged-sign{margin-top:-1px;}
+table.merged-sign th{border:1px solid #333;background:#EDEDED;padding:6px;font-weight:700;}
+table.merged-sign td{border:1px solid #333;height:40px;text-align:center;vertical-align:middle;}
+table.merged-sign td.sign-label{width:40px;background:#EDEDED;font-weight:700;}
+table.merged-sign.merged-sign-wide td{height:64px;}
 
 table.rev-table{width:100%;border-collapse:collapse;font-size:11px;}
 table.rev-table th{border:1px solid #333;background:#EDEDED;padding:5px;font-weight:700;}
@@ -929,8 +941,8 @@ function signPageInner(type, stats) {
       <div class="info-card">
         <div class="info-card-title">文件資訊</div>
         <table class="info-table">
-          <tr><th>明細表文件編號</th><td>${esc(state.meta.formNo[type] || "\u00A0")}</td></tr>
-          <tr><th>版本</th><td>${esc(currentVersion(type))}</td></tr>
+          <tr><th>明細表文件編號</th><td class="info-highlight">${esc(state.meta.formNo[type] || "\u00A0")}</td></tr>
+          <tr><th>版本</th><td class="info-highlight">${esc(currentVersion(type))}</td></tr>
           <tr><th>設備類別</th><td>${esc(label)}</td></tr>
           <tr><th>列印日期</th><td>${todayStr}</td></tr>
         </table>
@@ -949,24 +961,27 @@ function signPageInner(type, stats) {
     <div class="cover-desc">${desc}</div>
 
     <div class="doc-foot-title">備註說明</div>
-    <div class="doc-note">
-      <b>1. 實施狀態（Implement Status）</b><br/>
-      本表「實施狀態」欄位係指執行點檢／保養當下，設備應處之運轉狀態：「P」表示應於機台關機狀態下執行；「O」表示應於機台開機狀態下執行。<br/>
-      <span class="doc-note-en">The "Implement Status" column indicates the required operating condition of the equipment at the time of inspection: "P" denotes power-off status, and "O" denotes power-on status.</span><br/><br/>
-      <b>2. 分級（Level）</b><br/>
-      本表「分級」欄位標示各保養項目之權責層級：分級1（一級保養）由現場作業人員執行例行性保養；分級2（二級保養）由設備課執行專業性保養。<br/>
+    <div class="doc-note doc-note-compact">
+      <b>1. 實施狀態（Implement Status）</b>
+      本表「實施狀態」欄位係指執行點檢／保養當下，設備應處之運轉狀態：「P」表示應於機台關機狀態下執行；「O」表示應於機台開機狀態下執行。
+      <span class="doc-note-en">The "Implement Status" column indicates the required operating condition of the equipment at the time of inspection: "P" denotes power-off status, and "O" denotes power-on status.</span>
+      <b>2. 分級（Level）</b>
+      本表「分級」欄位標示各保養項目之權責層級：分級1（一級保養）由現場作業人員執行例行性保養；分級2（二級保養）由設備課執行專業性保養。
       <span class="doc-note-en">The "Level" column indicates the responsible party for each maintenance task: Level 1 (routine maintenance) is performed by operators; Level 2 (technical maintenance) is performed by the Equipment Section.</span>
     </div>
 
-    <div class="doc-foot-title">簽核</div>
-    <table class="sign-table">
-      <thead><tr><th style="width:25%">制定部門</th><th style="width:25%">制訂人員</th><th style="width:25%">審核人員</th><th style="width:25%">核准人員</th></tr></thead>
-        <tbody><tr>
-          <td style="text-align:center;vertical-align:middle">${esc(sign.dept)}</td>
-          <td style="text-align:center;vertical-align:middle">${esc(sign.drafter)}</td>
-          <td></td><td></td>
-        </tr></tbody>
-      </table>
+    <table class="merged-sign">
+      <tr><td class="sign-label" rowspan="2">簽核</td><th>制定部門</th><th>制定人員</th><th>審核人員</th><th>核准人員</th></tr>
+      <tr>
+        <td style="text-align:center;vertical-align:middle">${esc(sign.dept)}</td>
+        <td style="text-align:center;vertical-align:middle">${esc(sign.drafter)}</td>
+        <td></td><td></td>
+      </tr>
+    </table>
+    <table class="merged-sign merged-sign-wide">
+      <tr><td class="sign-label" rowspan="2">會簽</td><th>製造一課</th><th>製造二課</th><th>設備課</th></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </table>
   `;
 }
 
@@ -1114,8 +1129,8 @@ function blankCoverInner() {
       <div class="info-card">
         <div class="info-card-title">文件資訊</div>
         <table class="info-table">
-          <tr><th>明細表文件編號</th><td>&nbsp;</td></tr>
-          <tr><th>版本</th><td>&nbsp;</td></tr>
+          <tr><th>明細表文件編號</th><td class="info-highlight">&nbsp;</td></tr>
+          <tr><th>版本</th><td class="info-highlight">&nbsp;</td></tr>
           <tr><th>設備類別</th><td>&nbsp;</td></tr>
           <tr><th>列印日期</th><td>&nbsp;</td></tr>
         </table>
@@ -1134,19 +1149,22 @@ function blankCoverInner() {
     <div class="cover-desc">${desc}</div>
 
     <div class="doc-foot-title">備註說明</div>
-    <div class="doc-note">
-      <b>1. 實施狀態（Implement Status）</b><br/>
-      本表「實施狀態」欄位係指執行點檢／保養當下，設備應處之運轉狀態：「P」表示應於機台關機狀態下執行；「O」表示應於機台開機狀態下執行。<br/>
-      <span class="doc-note-en">The "Implement Status" column indicates the required operating condition of the equipment at the time of inspection: "P" denotes power-off status, and "O" denotes power-on status.</span><br/><br/>
-      <b>2. 分級（Level）</b><br/>
-      本表「分級」欄位標示各保養項目之權責層級：分級1（一級保養）由現場作業人員執行例行性保養；分級2（二級保養）由設備課執行專業性保養。<br/>
+    <div class="doc-note doc-note-compact">
+      <b>1. 實施狀態（Implement Status）</b>
+      本表「實施狀態」欄位係指執行點檢／保養當下，設備應處之運轉狀態：「P」表示應於機台關機狀態下執行；「O」表示應於機台開機狀態下執行。
+      <span class="doc-note-en">The "Implement Status" column indicates the required operating condition of the equipment at the time of inspection: "P" denotes power-off status, and "O" denotes power-on status.</span>
+      <b>2. 分級（Level）</b>
+      本表「分級」欄位標示各保養項目之權責層級：分級1（一級保養）由現場作業人員執行例行性保養；分級2（二級保養）由設備課執行專業性保養。
       <span class="doc-note-en">The "Level" column indicates the responsible party for each maintenance task: Level 1 (routine maintenance) is performed by operators; Level 2 (technical maintenance) is performed by the Equipment Section.</span>
     </div>
 
-    <div class="doc-foot-title">簽核</div>
-    <table class="sign-table">
-      <thead><tr><th style="width:25%">制定部門</th><th style="width:25%">制訂人員</th><th style="width:25%">審核人員</th><th style="width:25%">核准人員</th></tr></thead>
-      <tbody><tr><td></td><td></td><td></td><td></td></tr></tbody>
+    <table class="merged-sign">
+      <tr><td class="sign-label" rowspan="2">簽核</td><th>制定部門</th><th>制定人員</th><th>審核人員</th><th>核准人員</th></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <table class="merged-sign merged-sign-wide">
+      <tr><td class="sign-label" rowspan="2">會簽</td><th>製造一課</th><th>製造二課</th><th>設備課</th></tr>
+      <tr><td></td><td></td><td></td></tr>
     </table>
   `;
 }
